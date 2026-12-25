@@ -10,6 +10,10 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Setup Gradle 8.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.2'
       - name: Unzip and Build
         run: |
           unzip -o "*.zip" -d extracted

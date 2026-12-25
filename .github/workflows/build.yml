@@ -12,12 +12,12 @@ jobs:
           distribution: 'temurin'
       - name: Unzip and Build
         run: |
-          unzip Android-Mod-Menu-5.0.zip
-          cd Android-Mod-Menu-5.0
+          unzip -o "*.zip" -d extracted
+          cd $(dirname $(find extracted -name "gradlew" | head -n 1))
           chmod +x gradlew
           ./gradlew assembleRelease
       - name: Upload Output
         uses: actions/upload-artifact@v4
         with:
           name: ModMenu-Output
-          path: Android-Mod-Menu-5.0/app/build/outputs/apk/release/*.apk
+          path: "**/app/build/outputs/apk/release/*.apk"
